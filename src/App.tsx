@@ -36,22 +36,33 @@ function App() {
     justifyContent: 'center',
     gap: '0.75rem',
     padding: '1.25rem 1rem 0.75rem',
+    position: 'relative',
   }}
 >
-  <img
-    src="/logo.svg"
-    alt="Logo"
-    style={{ height: 64, width: 'auto' }}
-  />
+  <img src="/logo.svg" alt="Logo" style={{ height: 64 }} />
   <div style={{ textAlign: 'left' }}>
-    <h1 style={{ margin: 0, fontSize: '1.8rem', fontWeight: 800, letterSpacing: '-0.02em' }}>
-      Garderobe
-    </h1>
+    <h1 style={{ margin: 0, fontSize: '1.8rem', fontWeight: 800 }}>Garderobe</h1>
     <p style={{ margin: '0.2rem 0 0', fontSize: '0.85rem', color: '#888' }}>
       Deine Kleidungsstücke
     </p>
   </div>
-  </header>
+
+  <button
+    onClick={() => supabase.auth.signOut()}
+    style={{
+      position: 'absolute',
+      right: '1rem',
+      top: '1rem',
+      background: 'none',
+      border: 'none',
+      color: '#888',
+      fontSize: '0.8rem',
+      cursor: 'pointer',
+    }}
+  >
+    Abmelden
+  </button>
+</header>
 
       <main className="main">
         {activeTab === 'wardrobe' && <Wardrobe favoritesOnly={false} />}
