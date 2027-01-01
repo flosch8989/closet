@@ -39,9 +39,11 @@ function App() {
     position: 'relative',
   }}
 >
-  <img src="/logo.svg" alt="Logo" style={{ height: 64 }} />
+  <img src="/logo.svg" alt="Logo" style={{ height: 64, flexShrink: 0 }} />
   <div style={{ textAlign: 'left' }}>
-    <h1 style={{ margin: 0, fontSize: '1.8rem', fontWeight: 800 }}>Garderobe</h1>
+    <h1 style={{ margin: 0, fontSize: '1.8rem', fontWeight: 800, letterSpacing: 'normal' }}>
+      Garderobe
+    </h1>
     <p style={{ margin: '0.2rem 0 0', fontSize: '0.85rem', color: '#888' }}>
       Deine Kleidungsstücke
     </p>
@@ -52,7 +54,7 @@ function App() {
     style={{
       position: 'absolute',
       right: '1rem',
-      top: '1rem',
+      top: '1.2rem',
       background: 'none',
       border: 'none',
       color: '#888',
