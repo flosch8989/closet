@@ -187,7 +187,7 @@ export default function Wardrobe({ favoritesOnly = false }: { favoritesOnly?: bo
       style={{
         flexShrink: 0,
         padding: '0.45rem 1rem',
-        borderRadius: 20,
+        borderRadius: 10,
         border: filterCategory === cat.value ? '1.5px solid #1a1a1a' : '1px solid #e0ddd4',
         background: '#f8f7f2',
         color: filterCategory === cat.value ? '#1a1a1a' : '#888888',
