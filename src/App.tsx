@@ -36,7 +36,6 @@ function App() {
     justifyContent: 'center',
     gap: '0.75rem',
     padding: '1.25rem 1rem 0.75rem',
-    position: 'relative',
   }}
 >
   <img src="/logo.svg" alt="Logo" style={{ height: 64, flexShrink: 0 }} />
@@ -48,22 +47,6 @@ function App() {
       Deine Kleidungsstücke
     </p>
   </div>
-
-  <button
-    onClick={() => supabase.auth.signOut()}
-    style={{
-      position: 'absolute',
-      right: '1rem',
-      top: '1.2rem',
-      background: 'none',
-      border: 'none',
-      color: '#888',
-      fontSize: '0.8rem',
-      cursor: 'pointer',
-    }}
-  >
-    Abmelden
-  </button>
 </header>
 
       <main className="main">
@@ -72,6 +55,36 @@ function App() {
         {activeTab === 'add' && <AddItem />}
         {activeTab === 'outfits' && <Outfits />}
       </main>
+
+<div
+  style={{
+    position: 'fixed',
+    bottom: 70,
+    left: 0,
+    right: 0,
+    textAlign: 'center',
+    zIndex: 99,
+    pointerEvents: 'none',
+  }}
+>
+  <button
+    onClick={() => supabase.auth.signOut()}
+    style={{
+      background: 'none',
+      border: 'none',
+      color: '#aaa',
+      cursor: 'pointer',
+      fontSize: '0.75rem',
+      pointerEvents: 'auto',
+    }}
+  >
+    Abmelden
+  </button>
+</div>
+
+<nav className="bottom-nav">
+  {/* ... deine Navigation ... */}
+</nav>
 
       <nav className="bottom-nav">
   <button
