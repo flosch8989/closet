@@ -169,47 +169,63 @@ export default function Wardrobe({ favoritesOnly = false }: { favoritesOnly?: bo
       style={{ padding: '0.5rem', width: '100%', marginBottom: '0.75rem', background: '#f8f7f2'}}
     />
 
-    <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
-      {mainCategories.map((cat) => (
-        <button
-          key={cat.label}
-          onClick={() => setFilterCategory(cat.value)}
-          style={{
-            padding: '0.45rem 1rem',
-            borderRadius: 8,
-            border: filterCategory === cat.value ? '1.5px solid #1a1a1a' : '1px solid #f8f7f2',
-            background: '#f8f7f2',
-            color: filterCategory === cat.value ? '#1a1a1a' : '#888888',
-            fontSize: '0.8rem',
-            fontWeight: 500,
-            letterSpacing: '0.04em',
-            textTransform: 'uppercase',
-            cursor: 'pointer',
-}}
-        >
-          {cat.label}
-        </button>
-      ))}
-    </div>
+    <div
+  style={{
+    display: 'flex',
+    gap: '0.5rem',
+    overflowX: 'auto',
+    paddingBottom: '0.5rem',
+    marginBottom: '0.75rem',
+    scrollbarWidth: 'none',
+    msOverflowStyle: 'none',
+  }}
+>
+  {mainCategories.map((cat) => (
+    <button
+      key={cat.label}
+      onClick={() => setFilterCategory(cat.value)}
+      style={{
+        flexShrink: 0,
+        padding: '0.45rem 1rem',
+        borderRadius: 20,
+        border: filterCategory === cat.value ? '1.5px solid #1a1a1a' : '1px solid #e0ddd4',
+        background: '#f8f7f2',
+        color: filterCategory === cat.value ? '#1a1a1a' : '#888888',
+        fontSize: '0.8rem',
+        fontWeight: 500,
+        letterSpacing: '0.04em',
+        textTransform: 'uppercase',
+        cursor: 'pointer',
+        whiteSpace: 'nowrap',
+      }}
+    >
+      {cat.label}
+    </button>
+  ))}
+</div>
 
     <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
   <label
     style={{
       display: 'flex',
       alignItems: 'center',
-      gap: '0.4rem',
-      fontSize: '0.9rem',
+      gap: '0.35rem',
+      fontSize: '0.85rem',
+      color: '#555',
       cursor: 'pointer',
+      whiteSpace: 'nowrap',
     }}
   >
     <input
       type="checkbox"
       checked={showFavoritesOnly}
       onChange={(e) => setShowFavoritesOnly(e.target.checked)}
+      style={{ margin: 0 }}
     />
     Nur Favoriten
   </label>
 </div>
+
   </div>
 )}
 
